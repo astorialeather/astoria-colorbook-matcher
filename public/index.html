@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astoria Colorbook Matcher</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Astoria Leather</p>
+        <h1>Colorbook Swatch Matcher</h1>
+        <p>
+          Upload a furnished room photo, drag a box around the furniture piece to sample, then get the 5 closest Colorbook matches.
+        </p>
+      </header>
+
+      <section class="panel">
+        <label class="file-label" for="swatchUpload">Upload room photo or swatch image</label>
+        <input id="swatchUpload" type="file" accept="image/*" />
+
+        <div id="focusTool" class="focus-tool" hidden>
+          <p class="focus-help">Draw a box over the furniture piece you want to match.</p>
+          <canvas id="focusCanvas"></canvas>
+          <div class="focus-actions">
+            <button id="clearSelectionBtn" type="button">Clear Selection</button>
+            <button id="matchBtn" type="button">Match Selected Piece</button>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span id="statusText">Loading swatches...</span>
+          <button id="refreshBtn" type="button">Refresh Colorbook Data</button>
+        </div>
+      </section>
+
+      <section class="panel" id="resultPanel" hidden>
+        <h2>Top 5 Matches</h2>
+        <p id="uploadColorText"></p>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
